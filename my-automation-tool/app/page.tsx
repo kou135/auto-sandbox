@@ -4,12 +4,12 @@ import { useState } from 'react';
 
 export default function Home() {
   const [formData, setFormData] = useState({
-    username: 'standard_user',
-    password: 'secret_sauce',
+    username: '',
+    password: '',
     firstName: '',
     lastName: '',
     postalCode: '',
-    itemName: 'Sauce Labs Bike Light',
+    itemName: '',
   });
 
   const [status, setStatus] = useState<'idle' | 'running' | 'success' | 'error'>('idle');
@@ -52,33 +52,33 @@ export default function Home() {
 
   return (
     <main className="min-h-screen p-8 bg-gray-50 flex flex-col items-center">
-      <h1 className="text-3xl font-bold mb-8 text-gray-800">Sauce Demo Automation</h1>
+      <h1 className="text-3xl font-bold mb-8 text-gray-800">管理ツール側(デモ)</h1>
       
       <div className="w-full max-w-md bg-white p-6 rounded-lg shadow-md">
         <form onSubmit={handleSubmit} className="space-y-4">
           
           {/* Account Info */}
           <div className="p-4 bg-blue-50 rounded border border-blue-100 mb-4">
-            <h2 className="font-semibold text-blue-800 mb-2">Account Info</h2>
+            <h2 className="font-semibold text-blue-800 mb-2">アカウント情報</h2>
             <div className="grid grid-cols-1 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700">Username</label>
+                <label className="block text-sm font-medium text-gray-700">ユーザー名</label>
                 <input
                   type="text"
                   name="username"
                   value={formData.username}
                   onChange={handleChange}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2 border"
+                  className="text-black mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2 border"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Password</label>
+                <label className="block text-sm font-medium text-gray-700">パスワード</label>
                 <input
                   type="password"
                   name="password"
                   value={formData.password}
                   onChange={handleChange}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2 border"
+                  className="text-black mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2 border"
                 />
               </div>
             </div>
@@ -86,41 +86,41 @@ export default function Home() {
 
           {/* Checkout Info */}
           <div className="p-4 bg-green-50 rounded border border-green-100 mb-4">
-            <h2 className="font-semibold text-green-800 mb-2">Checkout Info</h2>
+            <h2 className="font-semibold text-green-800 mb-2">チェックアウト情報</h2>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700">First Name</label>
+                <label className="block text-sm font-medium text-gray-700">名</label>
                 <input
                   type="text"
                   name="firstName"
                   value={formData.firstName}
                   onChange={handleChange}
                   required
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm p-2 border"
+                  className="text-black mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm p-2 border"
                   placeholder="John"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Last Name</label>
+                <label className="block text-sm font-medium text-gray-700">姓</label>
                 <input
                   type="text"
                   name="lastName"
                   value={formData.lastName}
                   onChange={handleChange}
                   required
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm p-2 border"
+                  className="text-black mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm p-2 border"
                   placeholder="Doe"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Postal Code (Card ID)</label>
+                <label className="block text-sm font-medium text-gray-700">郵便番号 (カードID)</label>
                 <input
                   type="text"
                   name="postalCode"
                   value={formData.postalCode}
                   onChange={handleChange}
                   required
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm p-2 border"
+                  className="text-black mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm p-2 border"
                   placeholder="12345"
                 />
               </div>
@@ -129,14 +129,14 @@ export default function Home() {
 
           {/* Item Selection */}
           <div className="p-4 bg-yellow-50 rounded border border-yellow-100 mb-4">
-            <h2 className="font-semibold text-yellow-800 mb-2">Order Item</h2>
+            <h2 className="font-semibold text-yellow-800 mb-2">希望注文アイテム</h2>
             <div>
-                <label className="block text-sm font-medium text-gray-700">Item Name</label>
+                <label className="block text-sm font-medium text-gray-700">アイテム名</label>
                 <select
                   name="itemName"
                   value={formData.itemName}
                   onChange={handleChange}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500 sm:text-sm p-2 border"
+                  className="text-black mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500 sm:text-sm p-2 border"
                 >
                   <option value="Sauce Labs Backpack">Sauce Labs Backpack</option>
                   <option value="Sauce Labs Bike Light">Sauce Labs Bike Light</option>

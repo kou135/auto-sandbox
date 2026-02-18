@@ -23,7 +23,7 @@ export async function runAutomation(params: AutomationParams): Promise<{ success
 
     browser = await chromium.launch({
       headless: false, // Visible for demo
-      slowMo: 1000,   // Slow down operations for visibility
+      slowMo: 2000,   // Slow down operations for visibility
     });
     
     // Create a new context and page
